@@ -20,9 +20,7 @@ public class Day01 : BaseDay
         return column1.Zip(column2).Select(x => Math.Abs(x.First - x.Second)).Sum();
     }
 
-    private static ( long One, long Two)[] ParseInput(string input)
-        => input.Split(Environment.NewLine).Select(x => x.Split("   ")).Select(x => (One: x[0].AsLong(), Two: x[1].AsLong())).ToArray();
-
+   
     public override ValueTask<string> Solve_2() => new(CalculatePart2(_input).ToString());
 
     private static long CalculatePart2(string input)
@@ -32,4 +30,8 @@ public class Day01 : BaseDay
 
         return parsedInput.Select(x => x.One * column2.GetValueOrDefault(x.One, 0)).Sum();
     }
+    
+    private static ( long One, long Two)[] ParseInput(string input)
+        => input.Split(Environment.NewLine).Select(x => x.Split("   ")).Select(x => (One: x[0].AsLong(), Two: x[1].AsLong())).ToArray();
+
 }
