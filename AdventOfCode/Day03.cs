@@ -31,8 +31,8 @@ public class Day03 : BaseDay
             return (match.Value, result.Enabled) switch
             {
                 ("don't", _) => (false, result.Result),
-                ("do", _) => (true,  result.Result),
-                (_, true) => (result.Enabled, result.Result + match.Groups["A"].ValueSpan.AsLong() * match.Groups["B"].ValueSpan.AsLong()),
+                ("do", _) => (true, result.Result),
+                (_, true) => (true, result.Result + match.Groups["A"].ValueSpan.AsLong() * match.Groups["B"].ValueSpan.AsLong()),
                 _ => result
             };
         }).Result;
